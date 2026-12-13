@@ -571,8 +571,10 @@ task is the first `in_progress` task in id order, else the first ready one.
 
 The file is written by every save of the package, and `Spec.SaveProgress`
 writes it alone. A package without it loads with every task `pending`. It is
-never rendered into `spec.md`, never hashed, and never a reason to refuse a
-package: a task move on an active package writes this one file.
+never rendered into `spec.md` and never hashed, so a task move never trips the
+contract hash: a task move on an active package writes this one file alone. Its
+own schema still applies: a `progress.json` that fails it is refused by C8 like
+any other invalid file.
 
 **Closing a task on evidence.** In a package that requires evidence, a task
 moves to `done` only when every criterion it owns (for the integration task,
